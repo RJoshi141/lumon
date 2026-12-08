@@ -9,652 +9,83 @@
     <title>LUMON</title>
     <meta property="og:title" content="LUMON" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://severance.iamrob.in" />
     <meta property="og:image:url" content="img/thumb.png" />
-    <meta property="og:description" content="Refinement interface of the show apple tv severance" />
+    <meta property="og:description" content="Macrodata Refinement terminal, a fan homage to Severance. The work is mysterious and important." />
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
-    <div class="intro">
-        <div class="logo">
-            <svg class="logo-svg" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58172 0 0 3.58172 0 8V40C0 44.4183 3.58172 48 8 48H40C44.4183 48 48 44.4183 48 40V8C48 3.58172 44.4183 0 40 0H8ZM36 28.75C36 24.2402 32.0006 16.6575 24 6C15.9994 16.6575 12 24.2402 12 28.75C12 35.5155 17.3726 41 24 41C30.6274 41 36 35.5155 36 28.75Z" fill="black"/>
-            </svg>
-            <span class="logo-text">LUM<span class="e">E</span>N</span>
-            <span class="logo-bg"></span>
-            <span class="logo-circles"></span>
-        </div>
+<body class="refine-page at-folder">
+    <!-- Boot sequence -->
+    <div class="intro" id="intro">
+        <svg class="intro-logo" viewBox="0 0 240 120" role="img" aria-label="Lumon">
+            <defs>
+                <mask id="intro-cut">
+                    <rect width="240" height="120" fill="#fff" />
+                    <rect x="34" y="45" width="172" height="30" fill="#000" />
+                </mask>
+            </defs>
+            <g class="globe" mask="url(#intro-cut)">
+                <ellipse class="ring r1" cx="120" cy="60" rx="112" ry="54" pathLength="1" />
+                <ellipse class="ring r2" cx="120" cy="60" rx="76" ry="54" pathLength="1" />
+                <ellipse class="ring r3" cx="120" cy="60" rx="34" ry="54" pathLength="1" />
+                <line class="bar b1" x1="26" y1="33" x2="214" y2="33" pathLength="1" />
+                <line class="bar b2" x1="26" y1="87" x2="214" y2="87" pathLength="1" />
+            </g>
+            <text x="120" y="70" text-anchor="middle">LUMON</text>
+        </svg>
     </div>
+
+    <!-- File selection: the folder you open before every refinement session -->
+    <div class="folder-screen" id="folder-screen" hidden>
+        <button class="folder" id="folder" aria-label="Open file">
+            <svg viewBox="0 0 220 230" class="folder-svg" aria-hidden="true">
+                <path class="folder-back" d="M20 34 H88 L96 22 H124 L132 34 H200 V196 H132 L124 208 H96 L88 196 H20 Z" />
+                <path class="folder-front" d="M28 44 H192 V188 H28 Z" />
+                <text x="110" y="31" class="folder-tab">MDR</text>
+                <line x1="92" y1="122" x2="92" y2="146" />
+                <line x1="128" y1="122" x2="128" y2="146" />
+                <g class="folder-ticks">
+                    <line x1="6" y1="120" x2="16" y2="120" /><line x1="6" y1="128" x2="16" y2="128" /><line x1="6" y1="136" x2="16" y2="136" /><line x1="6" y1="144" x2="16" y2="144" />
+                    <line x1="204" y1="120" x2="214" y2="120" /><line x1="204" y1="128" x2="214" y2="128" /><line x1="204" y1="136" x2="214" y2="136" /><line x1="204" y1="144" x2="214" y2="144" />
+                </g>
+            </svg>
+            <span class="folder-name" id="folder-name">Dranesville</span>
+        </button>
+        <p class="folder-hint">Click the file to begin refinement</p>
+        <p class="folder-quote" id="folder-quote"></p>
+    </div>
+
     <header>
         <div class="header-content">
-            <p>Dranesville</p>
+            <p id="file-name" class="file-name">Dranesville</p>
             <div>
-                <p class="header-percent">19% Complete</p>
-                <p class="lumen">
+                <p class="header-percent"><span id="file-percent">0</span>% Complete</p>
+                <button class="lumen" id="lumon-logo" aria-label="Lumon Industries" type="button">
                     <span class="lumen-text">LUMON</span>
                     <span class="circles"></span>
-                </p>
+                </button>
             </div>
         </div>
     </header>
-    <section>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-    </section>
-    
+
+    <main id="field" class="field" aria-label="Macrodata refinement grid"></main>
+    <div id="marquee" class="marquee" hidden></div>
+
     <footer>
-        <div class="footer-container">
-            <div>01</div>
-            <div>02</div>
-            <div>03</div>
-            <div>04</div>
-            <div>05</div>
-            <div class="b30">30%</div>
-            <div class="b11">11%</div>
-            <div class="b9">9%</div>
-            <div class="b27">27%</div>
-            <div class="b18">18%</div>
-        </div>
-        <div class="code">
-            0x 150B4A : 0x 0AEAFC
-        </div>
-         <!-- Button to navigate to Employee Reports -->
-    <a href="employee-reports.html" class="btn">View Employee Reports</a>
+        <div class="bins" id="bins"></div>
+        <div class="code" id="hex">0x 150B4A : 0x 0AEAFC</div>
+        <nav class="desk-nav" aria-label="Severed floor">
+            <a href="handbook.html" data-elevator>Handbook</a>
+            <span aria-hidden="true">·</span>
+            <a href="employee-reports.html" data-elevator>Personnel Files</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" id="help-btn">How to Refine</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-sound-toggle>Sound: On</button>
+        </nav>
     </footer>
+
+    <script src="common.js"></script>
     <script src="script.js"></script>
 </body>
 

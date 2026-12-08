@@ -8,9 +8,13 @@ Welcome to the **Lumon Interface**, an homage to the enigmatic world of *Severan
 
 ## **Demo** 
 
-Observe the meticulous design in action:
+Observe the meticulous design in action. Refine the scary numbers into the bins, and don't send too many good ones, or it's off to the Break Room:
 
-<img src="img/lumon-demo-1.gif" alt="Lumon Interface Demo" width="600">
+<img src="img/lumon-demo-2.gif" alt="Refining numbers into bins, then a trip to the Break Room" width="720">
+
+Finish a file to reach 100%. Kier takes flight, an incentive is awarded, and the next file is waiting:
+
+<img src="img/lumon-demo-complete.gif" alt="Completing a file: 100%, the Praise Kier end screen, an incentive, and the Cold Harbor file" width="720">
 
 
 
@@ -34,20 +38,62 @@ Screen Interface from the show:
 
 ## **Overview**
 
-The **Lumon Interface** is a static web-based simulation inspired by the aesthetics and functionality depicted in the show. It combines minimalist design with dynamic animations to create an immersive experience for all who dare to refine.
+The **Lumon Interface** is a playable Macrodata Refinement terminal, modeled on the one in the show. Open a file, find the scary numbers, and sort them into the five bins until the file reaches 100%. The site also includes the Lumon Handbook, Personnel Files, and plenty of hidden things for fans to find.
+
+
+
+## **How to Refine**
+
+1. The Lumon globe draws itself in, then a **file folder** appears (Dranesville, Siena, Bellingham…). Click it to open the file. A short guide appears the first time.
+2. Some numbers are **scary**. They gather in small clusters and move differently from the others. Each cluster carries one of Kier's **Four Tempers**:
+   - **WO** (Woe): sinks slowly
+   - **FC** (Frolic): hops and bounces
+   - **DR** (Dread): trembles fast
+   - **MA** (Malice): sits still, then jerks
+3. **Drag a box** around a cluster (click a number to toggle it, hold Shift to add more, `Esc` to clear).
+4. **Click a bin** `01`–`05` (or press `1`–`5`). The lid swings open and a panel rises with the bin's colored temper bars: **WO** green, **FC** yellow, **DR** pink, **MA** blue. Each bin needs a set amount of each temper and sends back any extra.
+5. Fill all five bins to finish the file and earn an incentive.
+
+Refining *good* numbers gets noticed. Do it often enough and you'll be sent to the Break Room.
 
 
 
 ## **Features**
 
-- **Interactive Grid Display**:  
-  A mesmerizing grid layout, dynamically populated with data for the ultimate refinement experience.
+- **Playable refinement**: numbers swell under the cursor, temper clusters, drag-select, numbers flying into bins, bin lids with temper panels, live `% Complete`, and hex coordinates that follow the cursor.
+- **The look of the show**: colors sampled from the footage above. The screen is deep CRT blue with glowing near-white cyan lines and text, plus scanlines and a vignette.
+- **Sound**: every sound is synthesized in the browser, with no audio files. It includes:
+  - a low office hum
+  - soft ticks as you move across the numbers
+  - chimes for selections
+  - a thump and whoosh when a bin opens
+  - a little melody as numbers drop in
+  - a chord when a file is finished
 
-- **Dynamic Animations**:  
-  Each element responds to user interactions, creating a lifelike sense of purpose and compliance.
+  Toggle it with **Sound** in the footer.
+- **Files and progress**: named files and a special fifth file. Progress is saved in your browser. 🧊
+- **"Praise Kier" end screen**: finishing a file plays the show's flying-Kier end screen, embedded from [Tenor](https://tenor.com/view/praise-kier-severance-flying-kier-eagan-end-screen-macro-data-refinement-severance-flying-kier-severance-kier-eagan-gif-17923364343827974538). It is not stored in this repo. If you're offline, a glowing Lumon globe is shown instead.
+- **Incentive ladder**: Finger Trap → Eraser → Caricature Portrait → Melon Bar → **Music Dance Experience** (pick a genre; the music is generated in the browser) → **Waffle Party**.
+- **The Break Room**: type the compliance statement until you mean it.
+- **Employee Handbook** (`handbook.html`): the Nine Core Principles, the Four Tempers with live samples, departments, incentives and a glossary.
+- **Personnel Files** (`employee-reports.html`): dossiers for MDR, O&D, management, Wellness and the Eagans. Outie data is redacted and spoiler-gated. Also includes your own refiner file.
+- **Terminal touches**: an elevator-door transition between pages, a Lumon globe screensaver when idle, and supervisor memos.
 
-- **Meticulous Design**:  
-  Typography, colors, and layout adhere to the design principles of Lumon Industries—clean, sharp, and compliant.
+<details>
+<summary><strong>Easter eggs (spoilers)</strong></summary>
+
+Type these words anywhere on the site:
+`kier` / `praisekier`, `defiantjazz`, `mde`, `waffle`, `wellness`, `breakroom`, `overtime`, `petey`, `irving`, `goat`, `milchick`, `cobel`, `selvig`, `helly`, `helena`, `dylan`, `burt`, `ortbo`, `eggbar`, `melonbar`, `principles`, `perpetuity`, `handshake`, `lexington`, `coldharbor`, `outie`, `innie`, `severance`.
+
+Also try:
+- Clicking the Lumon globe in the header nine times
+- The Konami code (↑ ↑ ↓ ↓ ← → ← → B A)
+- Copying text (the code detector is watching)
+- Switching to another tab
+- Leaving the terminal idle
+- Opening the browser console
+
+</details>
 
 
 
@@ -59,31 +105,53 @@ The **Lumon Interface** is a static web-based simulation inspired by the aesthet
    cd lumon
    ```
 
-2. Open `index.html` in your preferred browser or serve the project locally:
+2. Serve it locally (there is no build step):
    ```bash
-   # If you have Live Server in VS Code
-   Open with Live Server
+   python3 -m http.server 8000
    ```
+   Then open **http://localhost:8000**. Opening `index.html` directly also works, but a local server is more reliable.
 
-3. Enjoy refining data, as every compliant worker should.
+3. Click once anywhere to allow sound (browsers block audio until you interact).
+
+4. Enjoy refining data, as every compliant worker should.
+
+### Testing tips
+
+Progress is saved in `localStorage`. In the browser console:
+
+```js
+// Start over
+Object.keys(localStorage).filter(k => k.startsWith('lumon.')).forEach(k => localStorage.removeItem(k))
+
+// Jump straight to the fifth file
+p = JSON.parse(localStorage['lumon.profile']); p.filesCompleted = 4; p.file.name = 'Cold Harbor'; localStorage['lumon.profile'] = JSON.stringify(p)
+```
+
+Refresh the page after running either line.
 
 
 
-## **Development Notes**
+## **Project Structure**
 
-The current implementation focuses solely on the interface. Features like **Employee Reports** and the **Features Dashboard** are **under development** and will be introduced in future updates.
+| File | Purpose |
+| --- | --- |
+| `index.html`, `script.js` | The Macrodata Refinement terminal: intro, file folder, grid, bins, incentives |
+| `common.js` | Shared sound engine, memos, modals, Music Dance Experience, easter eggs |
+| `handbook.html` | The Lumon Employee Handbook |
+| `employee-reports.html`, `personnel.js` | Personnel Files |
+| `styles.css` | Terminal styling: colors, glow, grid, bins, overlays |
+| `pages.css` | Styling for the Handbook and Personnel pages |
 
 
 
 ## **Roadmap**
 
-- Add a **Features Dashboard** with links to:
-  - ✓ Employee Reports
-  - Cryptic Message Board
-  - Interactive Tasks
-- ✓ Develop a dynamic **Employee Reports** module.
-  - <img src="img/lumon_employee-reports.gif" alt="Lumon Interface Demo" width="600">
-- Enhance user interactivity with additional animations and sound effects.
+- ✓ Playable refinement with the Four Tempers and bins
+- ✓ Employee Reports → Personnel Files
+- ✓ Lumon Handbook and lore
+- ✓ Sound effects and animations
+- ✓ Show-accurate colors and glow
+- Cryptic Message Board
 
 
 
@@ -91,7 +159,8 @@ The current implementation focuses solely on the interface. Features like **Empl
 
 This interface draws inspiration from the *Severance* universe and uses the following resources as references for its design and structure:
 - [Severance UI Design](https://www.hudsandguis.com/home/2022/severance)
-- Visuals and style inspired by the Apple TV+ series *Severance*.
+- [Lumon Macrodata Refiner by passi.design](https://passi.design/lab/lumon/), which inspired the layout of the header and bins and the temper colors
+- Visuals and style inspired by the Apple TV+ series *Severance*. Screen colors are sampled from the show footage in `img/`.
 
 
 

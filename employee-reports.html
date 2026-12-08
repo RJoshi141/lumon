@@ -4,27 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Reports</title>
+    <link rel="icon" type="image/x-icon" href="img/fav.png">
+    <title>LUMON · Personnel Files</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
 </head>
 
-<body>
+<body class="doc-page">
     <header>
         <div class="header-content">
-            <p>Employee Reports</p>
+            <p>Personnel Files</p>
+            <div>
+                <p class="header-percent">Confidential</p>
+                <a class="lumen" href="index.html" data-elevator aria-label="Return to Macrodata Refinement">
+                    <span class="lumen-text">LUMON</span>
+                    <span class="circles"></span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <div id="employee-reports" class="reports">
-        <h2>Employee Reports</h2>
-        <div id="report-list"></div>
-    </div>
+    <main class="doc" id="employee-reports">
+        <div class="doc-intro">
+            <h1>Personnel Files</h1>
+            <p>Innie records only. Outie data is restricted and contains spoilers for both seasons.</p>
+        </div>
 
-    <footer>
-        <a href="index.html" class="btn">Back to Main Interface</a>
+        <section class="you-card" id="you-card" aria-label="Your refiner file"></section>
+        <div id="report-list"></div>
+    </main>
+
+    <footer class="doc-footer">
+        <nav class="desk-nav" aria-label="Severed floor">
+            <a href="index.html" data-elevator>Return to Refinement</a>
+            <span aria-hidden="true">·</span>
+            <a href="handbook.html" data-elevator>Handbook</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-sound-toggle>Sound: On</button>
+        </nav>
+        <p class="dim">An unofficial fan homage to <em>Severance</em>. All characters belong to their creators.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="common.js"></script>
+    <script src="personnel.js"></script>
 </body>
 
 </html>

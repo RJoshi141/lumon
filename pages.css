@@ -1,0 +1,287 @@
+/* Handbook & Personnel pages: scrolling documents on the same terminal */
+
+body.doc-page {
+    font-size: 17px;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.doc-page header { position: sticky; }
+
+.doc-page .header-content p { font-size: 22px; }
+
+.doc {
+    width: min(960px, 92%);
+    margin: 40px auto 30px;
+}
+
+.doc-intro {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.doc-intro h1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    letter-spacing: 6px;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: normal;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+}
+
+.doc-intro p { color: var(--fg-dim); font-style: italic; }
+
+.chapter {
+    border: 2px solid var(--fg);
+    box-shadow: var(--line-glow);
+    padding: 20px 26px 22px;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.chapter::before {
+    content: attr(data-chapter);
+    position: absolute;
+    top: -13px;
+    left: 18px;
+    background: var(--bg-deep);
+    padding: 0 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.chapter h2 {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 22px;
+    margin: 4px 0 14px;
+}
+
+.chapter p { margin-bottom: 10px; }
+.dim { color: var(--fg-dim); }
+
+.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: center;
+    margin-bottom: 34px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.toc a { color: var(--fg-dim); text-decoration: none; }
+.toc a:hover { color: var(--fg); }
+
+.principle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    counter-reset: principle;
+}
+
+.principle-grid div {
+    border: 1px solid var(--fg-faint);
+    padding: 10px 12px;
+    counter-increment: principle;
+}
+
+.principle-grid strong {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.principle-grid strong::before { content: counter(principle) '. '; opacity: 0.6; }
+.principle-grid span { color: var(--fg-dim); font-size: 14px; }
+
+.temper-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    text-align: center;
+}
+
+.temper-card { border: 1px solid var(--fg-faint); padding: 14px 10px; }
+.temper-card .demo-row { font-size: 28px; height: 50px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.temper-card .demo-row span { display: inline-block; }
+.temper-card b { display: block; letter-spacing: 3px; font-size: 20px; }
+.temper-card small { color: var(--fg-dim); font-size: 13px; display: block; margin-top: 6px; }
+
+.dept-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dept { border-left: 2px solid var(--fg); padding: 2px 0 2px 14px; }
+.dept strong { display: block; letter-spacing: 1px; }
+.dept span { color: var(--fg-dim); font-size: 15px; }
+.dept.restricted strong::after { content: ' · RESTRICTED'; color: var(--alert); font-size: 12px; letter-spacing: 2px; }
+
+.ladder { list-style: none; padding: 0; margin: 0; counter-reset: rung; }
+.ladder li {
+    counter-increment: rung;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--fg-faint);
+}
+.ladder li::before { content: 'File ' counter(rung); font-size: 12px; color: var(--fg-dim); }
+.ladder span { color: var(--fg-dim); font-size: 14px; display: block; }
+
+.statement {
+    font-size: 21px;
+    font-style: italic;
+    text-align: center;
+    padding: 12px 20px;
+    border-top: 1px solid var(--fg-faint);
+    border-bottom: 1px solid var(--fg-faint);
+    margin: 10px 0 14px;
+}
+
+.glossary { display: grid; grid-template-columns: 200px 1fr; gap: 8px 18px; margin: 0; }
+.glossary dt { letter-spacing: 1px; }
+.glossary dd { margin: 0; color: var(--fg-dim); }
+
+.secret-meter { text-align: center; font-size: 14px; color: var(--fg-dim); margin-top: 6px; }
+
+.doc-footer {
+    position: static;
+    margin-top: 20px;
+    padding: 18px 0;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.doc-footer .desk-nav { font-size: 14px; }
+
+/* ---------- Personnel ---------- */
+
+.you-card {
+    border: 2px solid var(--fg);
+    outline: 1px solid var(--fg);
+    outline-offset: 5px;
+    padding: 18px 24px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 22px;
+    align-items: center;
+}
+
+.you-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 20px; }
+.you-stats div small { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-dim); }
+.you-stats div b { font-weight: normal; font-size: 22px; }
+.you-incentives { grid-column: 1 / -1; font-size: 14px; color: var(--fg-dim); }
+
+.dept-heading {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-weight: normal;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 16px;
+    border-bottom: 1px solid var(--fg);
+    padding-bottom: 6px;
+    margin: 34px 0 16px;
+}
+
+.dossiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.dossier {
+    border: 2px solid var(--fg);
+    box-shadow: var(--line-glow);
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.dossier-head { display: flex; gap: 14px; align-items: center; }
+
+.badge {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--fg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 20px;
+    position: relative;
+}
+
+.badge::after {
+    content: '';
+    position: absolute;
+    inset: 6px 16px;
+    border: 1px solid var(--fg-faint);
+    border-radius: 50%;
+}
+
+.dossier h3 { margin: 0; font-weight: normal; font-size: 20px; letter-spacing: 1px; }
+.dossier .role { font-size: 13px; color: var(--fg-dim); letter-spacing: 1px; text-transform: uppercase; }
+.dossier .notes { font-size: 15px; }
+.dossier .quote { font-size: 14px; font-style: italic; color: var(--fg-dim); }
+
+.compliance { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-dim); }
+.compliance-bar { height: 8px; border: 1px solid var(--fg); margin-top: 3px; position: relative; }
+.compliance-bar i { position: absolute; inset: 0 auto 0 0; background: var(--fg); }
+
+.outie {
+    border-top: 1px dashed var(--fg-faint);
+    padding-top: 8px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.outie-toggle {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--alert);
+    text-shadow: none;
+}
+
+.outie-text { margin-top: 6px; }
+.outie-text.redacted {
+    color: transparent;
+    text-shadow: none;
+    background: repeating-linear-gradient(to bottom, var(--fg) 0 13px, transparent 13px 21px);
+    opacity: 0.55;
+}
+
+.dossier.terminated { opacity: 0.6; }
+.dossier.terminated::after {
+    content: 'NO LONGER WITH THE COMPANY';
+    position: absolute;
+    top: 12px;
+    right: -6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    background: var(--alert);
+    color: var(--bg);
+    padding: 2px 6px;
+    text-shadow: none;
+}
+
+@media (max-width: 760px) {
+    .principle-grid,
+    .dept-list { grid-template-columns: 1fr; }
+    .temper-grid { grid-template-columns: 1fr 1fr; }
+    .glossary { grid-template-columns: 1fr; }
+    .glossary dd { margin-bottom: 8px; }
+    .you-card { grid-template-columns: 1fr; text-align: center; }
+    .chapter { padding: 18px 14px; }
+}
+
+.doc-page .lumen { text-decoration: none; color: var(--fg); }
+.doc-page .outie-text,
+.doc-page .notes { user-select: text; -webkit-user-select: text; }
