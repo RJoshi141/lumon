@@ -5,16 +5,16 @@
 Welcome to the **Lumon Interface**, an homage to the enigmatic world of *Severance*. This project replicates the retro-futuristic design of the Lumon workplace 👔 with a focus on precision and refinement 🗂️.
 
 <p align="center">
-  <img src="img/lumon-terminal.gif" alt="The Lumon Interface running on a Lumon terminal: the intro, refining numbers, a completed file with an incentive, and the security office console" width="720">
+  <img src="img/lumon-terminal.png" alt="A Lumon terminal booting up: the Lumon globe draws itself on the screen" width="640">
 </p>
 
 
 
 ## **Demo** 
 
-Every session begins the same way: the Lumon globe draws itself, and your file is waiting.
+The highlights: the globe draws itself, the numbers are refined, a file reaches 100%, and the security office opens its files.
 
-<img src="img/lumon-intro.gif" alt="The Lumon logo drawing itself, then the Cold Harbor file folder" width="720">
+<img src="img/lumon-highlights.gif" alt="Highlights: the intro logo, refining numbers into bins, a completed file with an incentive, and the security office console" width="720">
 
 Observe the meticulous design in action. Refine the scary numbers into the bins, and don't send too many good ones, or it's off to the Break Room:
 
