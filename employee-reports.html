@@ -7,15 +7,15 @@
     <link rel="icon" type="image/x-icon" href="img/fav.png">
     <title>LUMON · Personnel Files</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="pages.css?v=4">
 </head>
 
-<body class="doc-page">
+<body class="doc-page console-page">
     <header>
         <div class="header-content">
-            <p>Personnel Files</p>
+            <p>Security Office</p>
             <div>
-                <p class="header-percent">Confidential</p>
+                <p class="header-percent">Personnel Files</p>
                 <a class="lumen" href="index.html" data-elevator aria-label="Return to Macrodata Refinement">
                     <span class="lumen-text">LUMON</span>
                     <span class="circles"></span>
@@ -24,14 +24,39 @@
         </div>
     </header>
 
-    <main class="doc" id="employee-reports">
-        <div class="doc-intro">
-            <h1>Personnel Files</h1>
-            <p>Innie records only. Outie data is restricted and contains spoilers for both seasons.</p>
-        </div>
+    <main class="console" id="employee-reports">
+        <nav class="dept-tabs" id="dept-tabs" aria-label="Departments"></nav>
 
-        <section class="you-card" id="you-card" aria-label="Your refiner file"></section>
-        <div id="report-list"></div>
+        <div class="console-body">
+            <aside class="id-cards" id="id-cards" aria-label="Employees"></aside>
+
+            <section class="term-wrap">
+                <div class="term-buttons" id="term-buttons">
+                    <button type="button" data-cmd="SEQUENCE">Sequence</button>
+                    <button type="button" data-cmd="UPLINK">Uplink</button>
+                    <button type="button" data-cmd="DISPLAY">Display</button>
+                    <button type="button" data-cmd="GEO PARAMETER">Geo Parameter</button>
+                    <button type="button" data-cmd="TRANSITION HISTORY">Transition History</button>
+                </div>
+
+                <div class="terminal">
+                    <div class="term-bar">
+                        <span>Command Terminal</span>
+                        <span class="term-icons" aria-hidden="true">● ● ● ✕ ⌕</span>
+                    </div>
+                    <div class="term-screen" id="term-screen" tabindex="0" aria-live="polite">
+                        <div class="term-path" id="term-path">C:\SYSTEM_FUNCTIONS</div>
+                        <div class="term-out" id="term-out"></div>
+                        <div class="term-scroll" aria-hidden="true"><i id="term-thumb"></i></div>
+                    </div>
+                    <div class="term-foot">
+                        <button type="button" class="term-clear" id="term-clear">Clear</button>
+                        <div class="fkeys" id="fkeys"></div>
+                    </div>
+                    <div class="term-code">CODE : <span id="term-code">ADMINISTRATOR</span></div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer class="doc-footer">
@@ -42,11 +67,11 @@
             <span aria-hidden="true">·</span>
             <button type="button" data-sound-toggle>Sound: On</button>
         </nav>
-        <p class="dim">An unofficial fan homage to <em>Severance</em>. All characters belong to their creators.</p>
+        <p class="dim">Click an ID card to open a file. Use ↑ ↓ and Enter in the terminal, or the F-keys. Outie data contains spoilers.</p>
     </footer>
 
-    <script src="common.js"></script>
-    <script src="personnel.js"></script>
+    <script src="common.js?v=4"></script>
+    <script src="personnel.js?v=4"></script>
 </body>
 
 </html>

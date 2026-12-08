@@ -694,7 +694,7 @@
                     <li>Fill all five bins to complete the file and earn an incentive.</li>
                 </ol>
                 <div class="temper-legend">
-                    ${TEMPER_KEYS.map(t => `<div><span class="scary t-${t} demo">${randInt(0, 9)}</span><b>${t}</b> ${L.TEMPERS[t].name}<small>${L.TEMPERS[t].feel}</small></div>`).join('')}
+                    ${TEMPER_KEYS.map(t => `<div class="legend-item" style="--t: var(--${t.toLowerCase()})">${L.TEMPER_ICONS[t]}<div><span class="scary t-${t} demo">${randInt(0, 9)}</span><b>${t}</b> ${L.TEMPERS[t].name}<small>${L.TEMPER_FIGURES[t]}. ${L.TEMPERS[t].feel}</small></div></div>`).join('')}
                 </div>`,
             buttons: [{ label: 'Begin', primary: true }]
         });

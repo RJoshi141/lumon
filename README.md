@@ -75,8 +75,8 @@ Refining *good* numbers gets noticed. Do it often enough and you'll be sent to t
 - **"Praise Kier" end screen**: finishing a file plays the show's flying-Kier end screen, embedded from [Tenor](https://tenor.com/view/praise-kier-severance-flying-kier-eagan-end-screen-macro-data-refinement-severance-flying-kier-severance-kier-eagan-gif-17923364343827974538). It is not stored in this repo. If you're offline, a glowing Lumon globe is shown instead.
 - **Incentive ladder**: Finger Trap → Eraser → Caricature Portrait → Melon Bar → **Music Dance Experience** (pick a genre; the music is generated in the browser) → **Waffle Party**.
 - **The Break Room**: type the compliance statement until you mean it.
-- **Employee Handbook** (`handbook.html`): the Nine Core Principles, the Four Tempers with live samples, departments, incentives and a glossary.
-- **Personnel Files** (`employee-reports.html`): dossiers for MDR, O&D, management, Wellness and the Eagans. Outie data is redacted and spoiler-gated. Also includes your own refiner file.
+- **Employee Handbook** (`handbook.html`): the Nine Core Principles, the Four Tempers with 8-bit sprites of their figures (the Gaunt Bride, the Jester, the Crone and the Ram) and live samples, eight 8-bit hallway paintings from Kier's life, departments, incentives, fan theories and a glossary.
+- **Personnel Files** (`employee-reports.html`): the security office console from the Season 1 finale. It has department tabs, pale-cyan ID cards (Helly, Mark and Irving use their on-screen ID numbers) and a working COMMAND TERMINAL. Click a card to print a personnel file; outie data is encrypted until you decrypt it (spoilers). Run system functions with ↑ ↓ and Enter, including the full **Overtime Contingency** sequence: manage mode, confirm list, open the circuit before the timer runs out. F1–F9 work too: JUMP TO search, an org TREE, filter, sort and more. **Clean Slate** resets your progress.
 - **Terminal touches**: an elevator-door transition between pages, a Lumon globe screensaver when idle, and supervisor memos.
 
 <details>
@@ -137,8 +137,8 @@ Refresh the page after running either line.
 | --- | --- |
 | `index.html`, `script.js` | The Macrodata Refinement terminal: intro, file folder, grid, bins, incentives |
 | `common.js` | Shared sound engine, memos, modals, Music Dance Experience, easter eggs |
-| `handbook.html` | The Lumon Employee Handbook |
-| `employee-reports.html`, `personnel.js` | Personnel Files |
+| `handbook.html`, `paintings.js` | The Lumon Employee Handbook and its 8-bit hallway paintings |
+| `employee-reports.html`, `personnel.js` | Personnel Files: the security office console |
 | `styles.css` | Terminal styling: colors, glow, grid, bins, overlays |
 | `pages.css` | Styling for the Handbook and Personnel pages |
 
@@ -158,7 +158,9 @@ Refresh the page after running either line.
 ## **References**
 
 This interface draws inspiration from the *Severance* universe and uses the following resources as references for its design and structure:
-- [Severance UI Design](https://www.hudsandguis.com/home/2022/severance)
+- [Severance UI Design (HUDS+GUIS)](https://www.hudsandguis.com/home/2022/severance), the reference for the security console, the Overtime Contingency sequence and the bin and temper colors
+- [Severance's Kier Eagan and the Lumon religion, explained (CBR)](https://www.cbr.com/severance-keir-eagan-lumon-religion-explained/), the reference for the Four Tempers' figures and the hallway paintings in the Handbook
+- [Symbolism in Severance (Radio Russell)](https://radiorussell.substack.com/p/symbolism-in-severance), the source of the Handbook's "Overheard Theories" and the ether factory painting
 - [Lumon Macrodata Refiner by passi.design](https://passi.design/lab/lumon/), which inspired the layout of the header and bins and the temper colors
 - Visuals and style inspired by the Apple TV+ series *Severance*. Screen colors are sampled from the show footage in `img/`.
 

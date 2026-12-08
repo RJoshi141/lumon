@@ -34,9 +34,11 @@
             <a href="#welcome">Welcome</a>
             <a href="#principles">Core Principles</a>
             <a href="#tempers">The Four Tempers</a>
+            <a href="#paintings">Hallway Paintings</a>
             <a href="#departments">Departments</a>
             <a href="#incentives">Incentives</a>
             <a href="#breakroom">The Break Room</a>
+            <a href="#theories">Theories</a>
             <a href="#glossary">Glossary</a>
         </nav>
 
@@ -60,12 +62,21 @@
             <p>Kier taught that every person is made of four tempers. In excess they become sickness. At Lumon, we tame
                 them. In Macrodata Refinement, the tempers show up in the numbers. A refiner learns to <em>feel</em> them.
                 Nobody will tell you how.</p>
-            <p class="dim">Below are some live samples. The terminal does not label scary numbers. You will have to
-                recognize them by how they move.</p>
+            <p>In the founder's paintings, each temper takes a shape: a gaunt bride, a jester, a crone and a ram.
+                They are shown cowering before Kier, who tamed them.</p>
+            <p class="dim">Below are their emblems and some live samples. The terminal does not label scary numbers.
+                You will have to recognize them by how they move.</p>
             <div class="temper-grid" id="temper-grid"></div>
         </section>
 
-        <section class="chapter" id="departments" data-chapter="Chapter IV">
+        <section class="chapter" id="paintings" data-chapter="Chapter IV">
+            <h2>Hallway Paintings</h2>
+            <p class="dim">Commissioned scenes from the life of Kier Eagan, hung throughout the severed floor. Optics &amp;
+                Design keeps them dusted. Please do not stare at them for longer than is respectful.</p>
+            <div class="gallery" id="gallery"></div>
+        </section>
+
+        <section class="chapter" id="departments" data-chapter="Chapter V">
             <h2>Departments</h2>
             <p class="dim">Fraternizing with other departments is discouraged. Their work is not your concern.</p>
             <div class="dept-list">
@@ -80,7 +91,7 @@
             </div>
         </section>
 
-        <section class="chapter" id="incentives" data-chapter="Chapter V">
+        <section class="chapter" id="incentives" data-chapter="Chapter VI">
             <h2>Incentives</h2>
             <p>Diligence is rewarded. Each completed file brings a token of the company's gratitude. This terminal
                 awards them in order:</p>
@@ -95,13 +106,32 @@
             <p class="dim" style="margin-top:12px">Note: the fifth file assigned to every refiner is <em>Cold Harbor</em>. It is very important that you finish it.</p>
         </section>
 
-        <section class="chapter" id="breakroom" data-chapter="Chapter VI">
+        <section class="chapter" id="breakroom" data-chapter="Chapter VII">
             <h2>The Break Room</h2>
             <p>Refiners who break rules are taken to the Break Room. There, they read the compliance statement until
                 they mean it. A supervisor will decide when that is.</p>
             <p class="statement" id="statement"></p>
             <p class="dim">On this terminal, the Break Room is earned by refining too many good numbers. It can also be
                 requested. There is a word for it.</p>
+        </section>
+
+        <section class="chapter" id="theories" data-chapter="Unsanctioned">
+            <h2>Overheard Theories</h2>
+            <p class="dim">Collected from refiners who talk too much. None of this is in the Handbook. Some of it may
+                be true. All of it has been reported.</p>
+            <ul class="theories">
+                <li><strong>The checkerboard floor</strong>The waffle party's dancers perform the Four Tempers on a
+                    black-and-white checkerboard. Some say the room is laid out like a Masonic temple, with Kier's bust
+                    placed in the north, the traditional seat of darkness.</li>
+                <li><strong>The tree</strong>Trees keep appearing: in Mark's data, in a wellness session, outside the
+                    birthing cabin. Some say for outies a tree is life, and for innies it is a grave.</li>
+                <li><strong>The names</strong>Some say "Kier" means "dark one" and "Eagan" means "little fire". The
+                    etymologies are disputed. The coincidence is not.</li>
+                <li><strong>Illumination</strong>Lumon prizes illumination above all. A light-bringer at the top of a
+                    company that keeps its workers in the dark is, some say, a little on the nose.</li>
+                <li><strong>The ether</strong>Kier met his wife at an ether factory. Ether puts people to sleep and
+                    lets surgeons work while the patient feels nothing. Some find that familiar.</li>
+            </ul>
         </section>
 
         <section class="chapter" id="glossary" data-chapter="Appendix">
@@ -119,6 +149,10 @@
                 <dt>Hex coordinates</dt><dd>The numbers at the bottom of your terminal. They mean nothing. Keep refining.</dd>
             </dl>
             <p class="secret-meter" id="secret-meter"></p>
+            <p class="further">Further reading for outies:
+                <a href="https://www.cbr.com/severance-keir-eagan-lumon-religion-explained/" target="_blank" rel="noopener">Kier Eagan and the Lumon religion, explained (CBR)</a>
+                and <a href="https://radiorussell.substack.com/p/symbolism-in-severance" target="_blank" rel="noopener">Symbolism in Severance (Radio Russell)</a>.
+                Contains spoilers.</p>
         </section>
     </main>
 
@@ -134,13 +168,16 @@
     </footer>
 
     <script src="common.js"></script>
+    <script src="paintings.js"></script>
     <script>
         (() => {
             const L = window.Lumon;
             document.getElementById('principle-grid').innerHTML = L.CORE_PRINCIPLES
                 .map(([n, d]) => `<div><strong>${n}</strong><span>${d}</span></div>`).join('');
             document.getElementById('temper-grid').innerHTML = Object.entries(L.TEMPERS).map(([k, t]) => `
-                <div class="temper-card">
+                <div class="temper-card" style="--t: var(--${k.toLowerCase()})">
+                    ${L.TEMPER_ICONS[k]}
+                    <div class="temper-figure">${L.TEMPER_FIGURES[k]}</div>
                     <div class="demo-row">${[0, 1, 2].map(() => `<span class="scary t-${k}" style="animation-delay:-${Math.random().toFixed(2)}s">${L.randInt(0, 9)}</span>`).join('')}</div>
                     <b>${k}</b>${t.name}<small>${t.feel}</small>
                 </div>`).join('');

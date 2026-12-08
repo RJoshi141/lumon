@@ -337,6 +337,124 @@
         MA: { name: 'Malice', feel: 'Still, then a sudden jerk. A twitch with intent.' }
     };
 
+    // ------------------------------------------------------------------
+    // 8-bit pixel art. A grid of palette letters becomes a crisp SVG,
+    // merging horizontal runs so it stays small.
+    // ------------------------------------------------------------------
+    function gridToSVG(rows, palette, className = 'pixel-art', label = '') {
+        const h = rows.length;
+        const w = rows[0].length;
+        let rects = '';
+        for (let y = 0; y < h; y++) {
+            let x = 0;
+            while (x < w) {
+                const ch = rows[y][x];
+                const col = palette[ch];
+                if (!col) { x++; continue; }
+                let run = 1;
+                while (x + run < w && rows[y][x + run] === ch) run++;
+                rects += `<rect x="${x}" y="${y}" width="${run}" height="1" fill="${col}"/>`;
+                x += run;
+            }
+        }
+        const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+        return `<svg class="${className}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" ${aria}>${rects}</svg>`;
+    }
+
+    // The Four Tempers as the dancers wear them at the waffle party:
+    // the Gaunt Bride (Woe), the Jester (Frolic), the Crone (Dread) and the Ram (Malice).
+    const TEMPER_FIGURES = { WO: 'The Gaunt Bride', FC: 'The Jester', DR: 'The Crone', MA: 'The Ram' };
+    const TEMPER_SPRITES = {
+        WO: {
+            rows: [
+                '......wwww......',
+                '....wwwwwwww....',
+                '...wwwwwwwwww...',
+                '...wwssssssww...',
+                '..wwwsksskswwww.',
+                '..wwwcssssswwww.',
+                '..wwwsskksswwww.',
+                '..wwwsksskswwww.',
+                '..wwwwsssswwww..',
+                '.wwwwwwsswwwwww.',
+                '.wwwwwwwwwwwwww.',
+                'wwwwwwwwwwwwwwww',
+                'wwwgwwwwwwwwgwww',
+                'wwwgwwwwwwwwgwww',
+                'wwgwwwwwwwwwwgww',
+                'wwgwwwwwwwwwwgww'
+            ],
+            palette: { w: 'rgba(233, 238, 245, 0.88)', s: '#F1C9A5', k: '#3A2A3A', c: '#7FD4F0', g: '#AEB9C8' }
+        },
+        FC: {
+            rows: [
+                '.r............r.',
+                '.bb..........rr.',
+                '..bb........rr..',
+                '..bbb.yyyy.rrr..',
+                '...bbbyyyyrrr...',
+                '....yyyyyyyy....',
+                '....wwwwwwww....',
+                '....wkwwwwkw....',
+                '....wwwwwwww....',
+                '....wrwwwwrw....',
+                '....wkwwwwkw....',
+                '.....wkkkkw.....',
+                '......wwww......',
+                '...rrbbrrbbrr...',
+                '..rrbbrrbbrrbb..',
+                '.bbrrbbrrbbrrbb.'
+            ],
+            palette: { r: '#D23A3A', b: '#2A2438', y: '#E2CF58', w: '#F3EFE6', k: '#2A1D2A' }
+        },
+        DR: {
+            rows: [
+                '.....hhhhhh.....',
+                '...hhhhhhhhhh...',
+                '..hhhhhhhhhhhh..',
+                '.hhhhqqqqqqhhhh.',
+                '.hhhqqqqqqqqhhh.',
+                '.hhhqkkqqkkqhhh.',
+                '.hhhqkkqqkkqhhh.',
+                'hhhhqqqqnqqqhhhh',
+                'hhhhqqqqqqqqhhhh',
+                'hhhhqqqkkqqqhhhh',
+                'hhh.qqqkkqqq.hhh',
+                'hh...qqqqqq...hh',
+                'h....bbbbbb....h',
+                '...bbbbbbbbbb...',
+                '..bbbbbbbbbbbb..',
+                '.bbbbbbbbbbbbbb.'
+            ],
+            palette: { h: '#EEF0F4', q: '#D9CFC2', k: '#241C24', n: '#A89888', b: '#22202C' }
+        },
+        MA: {
+            rows: [
+                '................',
+                '..nnn......nnn..',
+                '.nn.nn....nn.nn.',
+                '.n...nwwwwn...n.',
+                '.n..nwwwwwwn..n.',
+                '..nnnwwwwwwnnn..',
+                '...wkkwwwwkkw...',
+                '....wwkwwkww....',
+                '....wwwwwwww....',
+                '.....wwwwww.....',
+                '.....wwwwww.....',
+                '.....wpwwpw.....',
+                '......wwww......',
+                '......wkkw......',
+                '.....bbbbbb.....',
+                '...bbbbbbbbbb...'
+            ],
+            palette: { n: '#C9A46A', w: '#F2EEE4', k: '#241C24', p: '#E89AA8', b: '#4A3030' }
+        }
+    };
+    const TEMPER_ICONS = {};
+    Object.entries(TEMPER_SPRITES).forEach(([k, sp]) => {
+        TEMPER_ICONS[k] = gridToSVG(sp.rows, sp.palette, 'temper-icon pixel-art', TEMPER_FIGURES[k]);
+    });
+
     const COMPLIANCE_STATEMENT = 'Forgive me for the harm I have caused this world. None may atone for my actions but me, and only in Kier can I be forgiven.';
 
     const HANDBOOK_LINES = [
@@ -844,7 +962,7 @@
     window.Lumon = {
         store, audio, sfx, modal, memo, el, escapeHtml,
         rand, randInt, pick,
-        LUMON_MARK, CORE_PRINCIPLES, TEMPERS, HANDBOOK_LINES, COMPLIANCE_STATEMENT,
+        LUMON_MARK, CORE_PRINCIPLES, TEMPERS, TEMPER_FIGURES, TEMPER_ICONS, TEMPER_SPRITES, gridToSVG, HANDBOOK_LINES, COMPLIANCE_STATEMENT,
         startMDE, stopMDE, offerMDE, breakRoom, showPrinciples, praiseKier,
         waffleParty, wellness, reintegrate, overtimeContingency, perpetuityWing,
         trackFound,

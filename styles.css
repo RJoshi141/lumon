@@ -797,6 +797,17 @@ kbd {
 
 .temper-legend div { font-size: 15px; }
 .temper-legend small { display: block; color: var(--fg-dim); font-size: 13px; }
+.temper-icon {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--t, var(--cyan)) 60%, transparent));
+}
+
+.legend-item { display: flex; gap: 10px; align-items: center; }
+.legend-item .temper-icon { width: 46px; height: 46px; flex: none; }
+.legend-item b { color: var(--t); }
+
 .temper-legend .demo { display: inline-block; width: 26px; text-align: center; font-size: 22px; }
 
 .principles { padding-left: 26px; }
