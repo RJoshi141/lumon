@@ -927,8 +927,7 @@ kbd {
 .event-overlay.closing { animation: fade-out 0.6s forwards; }
 
 .lumon-mark { width: 240px; overflow: visible; filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 10px rgba(80, 197, 228, 0.55)); }
-.lumon-mark ellipse { fill: none; stroke: var(--fg); stroke-width: 2; }
-.lumon-mark .lumon-mark-band { fill: var(--bg); }
+.lumon-mark ellipse, .lumon-mark line { fill: none; stroke: var(--fg); stroke-width: 2; }
 .lumon-mark text { fill: var(--fg); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 9px; }
 
 .kier-overlay .lumon-mark { animation: rings-in 1.2s ease-out; }

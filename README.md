@@ -4,9 +4,17 @@
 
 Welcome to the **Lumon Interface**, an homage to the enigmatic world of *Severance*. This project replicates the retro-futuristic design of the Lumon workplace 👔 with a focus on precision and refinement 🗂️.
 
+<p align="center">
+  <img src="img/lumon-terminal.gif" alt="The Lumon Interface running on a Lumon terminal: the intro, refining numbers, a completed file with an incentive, and the security office console" width="720">
+</p>
+
 
 
 ## **Demo** 
+
+Every session begins the same way: the Lumon globe draws itself, and your file is waiting.
+
+<img src="img/lumon-intro.gif" alt="The Lumon logo drawing itself, then the Cold Harbor file folder" width="720">
 
 Observe the meticulous design in action. Refine the scary numbers into the bins, and don't send too many good ones, or it's off to the Break Room:
 
@@ -15,6 +23,10 @@ Observe the meticulous design in action. Refine the scary numbers into the bins,
 Finish a file to reach 100%. Kier takes flight, an incentive is awarded, and the next file is waiting:
 
 <img src="img/lumon-demo-complete.gif" alt="Completing a file: 100%, the Praise Kier end screen, an incentive, and the Cold Harbor file" width="720">
+
+Down the hall, the security office console holds everyone's personnel file. Authorize a Music Dance Experience, open files, decrypt outie data, and JUMP TO any employee:
+
+<img src="img/lumon-personnel.gif" alt="The security office console: authorizing a Music Dance Experience, opening and decrypting personnel files, and the JUMP TO search" width="720">
 
 
 

@@ -234,10 +234,19 @@
 
     const LUMON_MARK = `
         <svg class="lumon-mark" viewBox="0 0 220 110" aria-hidden="true">
-            <ellipse cx="110" cy="55" rx="104" ry="50" />
-            <ellipse cx="110" cy="55" rx="74" ry="50" />
-            <ellipse cx="110" cy="55" rx="36" ry="50" />
-            <rect x="34" y="40" width="152" height="30" class="lumon-mark-band" />
+            <defs>
+                <mask id="lumon-mark-cut" maskUnits="userSpaceOnUse">
+                    <rect width="220" height="110" fill="#fff" />
+                    <rect x="30" y="40" width="160" height="30" fill="#000" />
+                </mask>
+            </defs>
+            <g mask="url(#lumon-mark-cut)">
+                <ellipse cx="110" cy="55" rx="104" ry="50" />
+                <ellipse cx="110" cy="55" rx="74" ry="50" />
+                <ellipse cx="110" cy="55" rx="36" ry="50" />
+                <line x1="18" y1="34" x2="202" y2="34" />
+                <line x1="18" y1="76" x2="202" y2="76" />
+            </g>
             <text x="110" y="64" text-anchor="middle">LUMON</text>
         </svg>`;
 
