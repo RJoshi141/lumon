@@ -792,6 +792,7 @@
         goats: goat,
         emile: goat,
         perpetuity: perpetuityWing,
+        legacy: () => { if (!/legacy\.html$/.test(location.pathname)) location.href = 'legacy.html'; },
         principles: showPrinciples,
         milchick: () => memo('Devour feculence.', { from: 'Mr. Milchick' }),
         handshake: () => memo('Your handshake request has been approved. Please wait at your desk.', { from: 'Mr. Milchick' }),

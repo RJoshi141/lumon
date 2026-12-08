@@ -101,6 +101,7 @@ Refining *good* numbers gets noticed. Do it often enough and you'll be sent to t
 - **The Break Room**: type the compliance statement until you mean it.
 - **Employee Handbook** (`handbook.html`): the Nine Core Principles, the Four Tempers with 8-bit sprites of their figures (the Gaunt Bride, the Jester, the Crone and the Ram) and live samples, eight 8-bit hallway paintings from Kier's life, departments, incentives, fan theories and a glossary.
 - **Personnel Files** (`employee-reports.html`): the security office console from the Season 1 finale. It has department tabs, pale-cyan ID cards (Helly, Mark and Irving use their on-screen ID numbers) and a working COMMAND TERMINAL. Click a card to print a personnel file; outie data is encrypted until you decrypt it (spoilers). Run system functions with ↑ ↓ and Enter, including the full **Overtime Contingency** sequence: manage mode, confirm list, open the circuit before the timer runs out. F1–F9 work too: JUMP TO search, an org TREE, filter, sort and more. **Clean Slate** resets your progress.
+- **Legacy Terminal** (`legacy.html`): an original game on older beige Lumon hardware. Beads (**o**) drift along the top row between empty slots (**|**). Press the keyboard's top row (Q to ]) or click to drop a bead onto the rod below, and fill every rod exactly to its mark. Overfill a rod and it spills. The beads drift faster each level, and twelve levels complete the shift. Type `legacy` anywhere to go there.
 - **Terminal touches**: an elevator-door transition between pages, a Lumon globe screensaver when idle, and supervisor memos.
 
 <details>
@@ -163,6 +164,7 @@ Refresh the page after running either line.
 | `common.js` | Shared sound engine, memos, modals, Music Dance Experience, easter eggs |
 | `handbook.html`, `paintings.js` | The Lumon Employee Handbook and its 8-bit hallway paintings |
 | `employee-reports.html`, `personnel.js` | Personnel Files: the security office console |
+| `legacy.html`, `legacy.js` | Legacy Terminal: the Bead Refinement game |
 | `styles.css` | Terminal styling: colors, glow, grid, bins, overlays |
 | `pages.css` | Styling for the Handbook and Personnel pages |
 

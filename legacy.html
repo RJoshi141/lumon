@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/fav.png">
+    <title>LUMON · Legacy Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css?v=6">
+</head>
+
+<body class="doc-page legacy-page">
+    <header>
+        <div class="header-content">
+            <p>Legacy Terminal</p>
+            <div>
+                <p class="header-percent">Bead Refinement</p>
+                <a class="lumen" href="index.html" data-elevator aria-label="Return to Macrodata Refinement">
+                    <span class="lumen-text">LUMON</span>
+                    <span class="circles"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="legacy">
+        <p class="legacy-intro">Before Macrodata Refinement there was this. Found in a storage room on the severed floor, still plugged in.</p>
+
+        <div class="beige" id="beige">
+            <div class="beige-screen" id="legacy-screen" tabindex="0" aria-label="Bead refinement terminal">
+                <div class="lg-title"><span class="lg-dot"></span> LUMON <span class="lg-dot"></span></div>
+
+                <div class="lg-bar">
+                    <span class="lg-cap">o</span>
+                    <span class="lg-glyphs" id="lg-glyphs"></span>
+                    <span class="lg-level" id="lg-level">01</span>
+                </div>
+
+                <div class="lg-feed">
+                    <span class="lg-end">o</span><span class="lg-end">|</span>
+                    <div class="lg-row" id="lg-feed"></div>
+                    <span class="lg-end">|</span><span class="lg-end">o</span>
+                </div>
+                <div class="lg-keys" id="lg-keys"></div>
+
+                <div class="lg-status" id="lg-status">DROP BEADS ONTO THE RODS. FILL EACH ROD TO ITS MARK.</div>
+
+                <div class="lg-rods" id="lg-rods" aria-label="Rods"></div>
+            </div>
+            <div class="beige-vents" aria-hidden="true"></div>
+        </div>
+
+        <div class="legacy-help">
+            <p><b>How to refine.</b> Beads (<b>o</b>) drift along the top row; empty slots show <b>|</b>. Press <kbd>Q</kbd> through <kbd>]</kbd> on your keyboard, or click a slot, to drop the bead above that rod. Each rod shows faint marks for how many beads it needs.</p>
+            <p>Fill every rod exactly to its mark to finish the sequence. Overfill a rod and it spills, and you start that rod again. The beads drift faster each level. Twelve levels complete the shift. <button type="button" id="lg-reset">Restart this level</button></p>
+        </div>
+    </main>
+
+    <footer class="doc-footer">
+        <nav class="desk-nav" aria-label="Severed floor">
+            <a href="index.html" data-elevator>Return to Refinement</a>
+            <span aria-hidden="true">·</span>
+            <a href="handbook.html" data-elevator>Handbook</a>
+            <span aria-hidden="true">·</span>
+            <a href="employee-reports.html" data-elevator>Personnel Files</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-sound-toggle>Sound: On</button>
+        </nav>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="legacy.js"></script>
+</body>
+
+</html>

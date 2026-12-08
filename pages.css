@@ -504,3 +504,169 @@ body.frozen *, body.frozen *::before, body.frozen *::after { animation-play-stat
     .fn { font-size: 24px; }
     .term-screen { height: 360px; padding: 14px 30px 14px 14px; }
 }
+
+/* ==================================================================
+   Legacy Terminal: Bit Alignment, on older beige hardware
+   ================================================================== */
+.legacy { width: min(980px, 94%); margin: 26px auto 10px; text-align: center; }
+.legacy-intro { color: var(--fg-dim); font-style: italic; margin: 0 0 22px; }
+
+.beige {
+    position: relative;
+    margin: 0 auto;
+    max-width: 820px;
+    padding: 34px 40px 54px;
+    border-radius: 26px 26px 34px 34px;
+    background: linear-gradient(160deg, #E9E6DC 0%, #D6D2C4 55%, #B9B4A3 100%);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -6px 14px rgba(0, 0, 0, 0.18), 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.beige-vents {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: 40%;
+    height: 18px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 3px, transparent 3px 9px);
+    border-radius: 3px;
+}
+
+.beige-screen {
+    --ph: #EEF3F2;
+    position: relative;
+    padding: 22px 26px 18px;
+    border: 14px solid #1C3A6E;
+    border-radius: 22px;
+    background: radial-gradient(ellipse at 50% 40%, #3D4A4C 0%, #262F31 70%, #1A2123 100%);
+    color: var(--ph);
+    text-shadow: 0 0 4px rgba(238, 243, 242, 0.65), 0 0 10px rgba(238, 243, 242, 0.25);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    outline: none;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.beige-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+
+.lg-title { font-size: 12px; letter-spacing: 4px; font-weight: 700; margin-bottom: 10px; }
+.lg-dot { display: inline-block; width: 7px; height: 7px; border: 1.5px solid var(--ph); border-radius: 50%; vertical-align: middle; }
+
+.lg-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--ph);
+    border-radius: 10px;
+    padding: 4px 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 6px rgba(238, 243, 242, 0.3);
+}
+
+.lg-cap { font-size: 20px; }
+.lg-glyphs { flex: 1; text-align: left; font-size: 22px; letter-spacing: 6px; border-left: 2px solid var(--ph); padding-left: 10px; }
+.lg-level { border: 2px solid var(--ph); border-radius: 6px; padding: 0 8px; font-weight: 700; }
+
+/* The drifting row of beads (o) and empty slots (|) */
+.lg-feed {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    border-top: 2px solid var(--ph);
+    border-bottom: 2px solid var(--ph);
+    padding: 2px 4px;
+}
+
+.lg-end { font: 700 24px/1 ui-monospace, Menlo, Consolas, monospace; }
+
+.lg-row { display: grid; grid-template-columns: repeat(12, 1fr); }
+
+.lg-row .slot {
+    font: 700 30px/1.25 ui-monospace, Menlo, Consolas, monospace;
+    color: var(--ph);
+    text-shadow: inherit;
+    text-align: center;
+    border-radius: 6px;
+    opacity: 0.55;
+}
+
+.lg-row .slot.bead { opacity: 1; }
+.lg-row .slot:hover { background: rgba(238, 243, 242, 0.1); }
+
+/* The rods along the bottom, with beads stacking up on them */
+.lg-rods {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    min-height: 190px;
+    margin: 0 calc(8px + 2 * 22px) 0;
+    border-bottom: 2px solid var(--ph);
+}
+
+/* Each column is the gap between two divider lines; beads settle between them */
+.rod {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding-bottom: 4px;
+    min-height: 64px;
+    font: 700 22px/0.95 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.rod::before,
+.rod:last-child::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    height: 64px;
+    background: var(--ph);
+    box-shadow: 0 0 6px rgba(238, 243, 242, 0.55);
+}
+
+.rod::before { left: -1.5px; }
+.rod:last-child::after { right: -1.5px; }
+.rod .b.mark { opacity: 0.2; }
+.rod .b.drop { animation: bead-drop 0.28s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.rod.full .b.on { color: #BFF5D8; text-shadow: 0 0 6px rgba(191, 245, 216, 0.8); }
+.lg-rods.done .rod .b.on { animation: lg-glow-text 0.5s ease-in-out 3; }
+
+@keyframes bead-drop { from { transform: translateY(-160px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes lg-glow-text { 50% { color: #fff; text-shadow: 0 0 12px #fff; } }
+
+.lg-keys { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 11px; opacity: 0.5; margin: 2px calc(8px + 2 * 22px) 0; }
+.lg-status { margin: 16px 0 12px; font-size: 14px; letter-spacing: 1px; min-height: 1.4em; }
+
+.legacy-help { max-width: 760px; margin: 26px auto 0; text-align: left; font-size: 15px; line-height: 1.6; }
+.legacy-help kbd { border: 1px solid var(--fg); border-radius: 3px; padding: 0 5px; font-size: 12px; }
+.legacy-help button { text-decoration: underline; }
+
+@media (max-width: 700px) {
+    .beige { padding: 18px 14px 44px; }
+    .beige-screen { border-width: 8px; padding: 14px 10px; }
+    .lg-keys { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 11px; opacity: 0.5; margin: 2px calc(8px + 2 * 22px) 0; }
+.lg-status { margin: 16px 0 12px; font-size: 14px; letter-spacing: 1px; min-height: 1.4em; }
+
+
+.legacy-help { max-width: 760px; margin: 26px auto 0; text-align: left; font-size: 15px; line-height: 1.6; }
+.legacy-help kbd { border: 1px solid var(--fg); border-radius: 3px; padding: 0 5px; font-size: 12px; }
+.legacy-help button { text-decoration: underline; }
+
+@media (max-width: 700px) {
+    .beige { padding: 18px 14px 44px; }
+    .beige-screen { border-width: 8px; padding: 14px 10px; }
+    .lg-row .slot { font-size: 20px; }
+    .rod { font-size: 15px; min-height: 44px; }
+    .rod::before, .rod:last-child::after { height: 44px; }
+    .lg-rods { min-height: 140px; margin: 0 34px; }
+    .lg-keys { margin: 2px 34px 0; }
+    .lg-glyphs { font-size: 14px; letter-spacing: 3px; }
+}

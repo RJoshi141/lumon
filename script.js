@@ -422,12 +422,21 @@
         return overall;
     }
 
+    const closeTimers = [];
     function openBin(i, hold = 1900) {
         const wrap = binEls[i];
+        clearTimeout(closeTimers[i]);
+        wrap.classList.remove('closing');
         if (!wrap.classList.contains('open')) sfx.lid();
         wrap.classList.add('open');
         clearTimeout(binTimers[i]);
-        binTimers[i] = setTimeout(() => { wrap.classList.remove('open'); sfx.lidClose(); }, hold);
+        binTimers[i] = setTimeout(() => {
+            // Swing the flaps shut, then let the bin settle
+            wrap.classList.remove('open');
+            wrap.classList.add('closing');
+            sfx.lidClose();
+            closeTimers[i] = setTimeout(() => wrap.classList.remove('closing'), 700);
+        }, hold);
     }
 
     // ------------------------------------------------------------------

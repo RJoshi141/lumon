@@ -611,26 +611,75 @@ footer .code {
 
 .bin-box:hover { background: rgba(200, 244, 252, 0.07); }
 
-/* Lid flaps: lie flat on the bin, swing up and out when it opens */
+/* Lid flaps, as on the MDR terminals: two half-width doors hinged at the bin's
+   top corners. Opening, they swing up through vertical and settle angled out at
+   45 degrees. Closing, they swing back over, meet in a shallow peak and drop flat
+   into the bin's top edge, and the bin gives a small settle. */
 .flap {
     position: absolute;
     top: -2px;
-    width: 42%;
-    height: 11px;
+    width: calc(50% + 2px);
+    height: 8px;
     border: 2px solid var(--fg);
     background: var(--bg-deep);
     box-shadow: 0 0 5px rgba(80, 197, 228, 0.7);
-    transition: transform 0.38s cubic-bezier(.3, 1.3, .6, 1), opacity 0.1s;
     opacity: 0;
     z-index: 1;
+    pointer-events: none;
 }
 
-.flap.left { left: -2px; transform-origin: 0 0; }
-.flap.right { right: -2px; transform-origin: 100% 0; }
+.flap.left { left: -2px; transform-origin: 1px 1px; }
+.flap.right { right: -2px; transform-origin: calc(100% - 1px) 1px; }
 
-.bin.open .flap { opacity: 1; }
-.bin.open .flap.left { transform: rotate(-135deg); }
-.bin.open .flap.right { transform: rotate(135deg); }
+.bin.open .flap,
+.bin.closing .flap { opacity: 1; }
+
+.bin.open .flap.left { animation: flap-open-l 0.34s cubic-bezier(0.25, 0.7, 0.3, 1) forwards; }
+.bin.open .flap.right { animation: flap-open-r 0.34s cubic-bezier(0.25, 0.7, 0.3, 1) forwards; }
+.bin.closing .flap.left { animation: flap-close-l 0.42s cubic-bezier(0.5, 0, 0.75, 0.6) forwards; }
+.bin.closing .flap.right { animation: flap-close-r 0.42s cubic-bezier(0.5, 0, 0.75, 0.6) forwards; }
+.bin.closing .bin-box { animation: bin-settle 0.22s ease-out 0.4s; }
+
+@keyframes flap-open-l {
+    0% { transform: rotate(0deg); }
+    45% { transform: rotate(-82deg); filter: blur(0.8px); }
+    82% { transform: rotate(-141deg); filter: none; }
+    100% { transform: rotate(-135deg); }
+}
+
+@keyframes flap-open-r {
+    0% { transform: rotate(0deg); }
+    45% { transform: rotate(82deg); filter: blur(0.8px); }
+    82% { transform: rotate(141deg); filter: none; }
+    100% { transform: rotate(135deg); }
+}
+
+@keyframes flap-close-l {
+    0% { transform: rotate(-135deg); }
+    30% { transform: rotate(-90deg); filter: blur(1px); }
+    62% { transform: rotate(-34deg); filter: blur(0.6px); }
+    82% { transform: rotate(-9deg); filter: none; }
+    96% { transform: rotate(0deg); opacity: 1; }
+    100% { transform: rotate(0deg); opacity: 0; }
+}
+
+@keyframes flap-close-r {
+    0% { transform: rotate(135deg); }
+    30% { transform: rotate(90deg); filter: blur(1px); }
+    62% { transform: rotate(34deg); filter: blur(0.6px); }
+    82% { transform: rotate(9deg); filter: none; }
+    96% { transform: rotate(0deg); opacity: 1; }
+    100% { transform: rotate(0deg); opacity: 0; }
+}
+
+@keyframes bin-settle {
+    40% { transform: translateY(3px); }
+    100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bin.open .flap, .bin.closing .flap { animation-duration: 0.01s; }
+}
 
 /* The temper panel that rises out of an open bin */
 .bin-panel {
