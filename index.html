@@ -14,25 +14,30 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="refine-page at-folder">
+<body class="refine-page at-folder booting">
     <!-- Boot sequence -->
     <div class="intro" id="intro">
-        <svg class="intro-logo" viewBox="0 0 240 120" role="img" aria-label="Lumon">
-            <defs>
-                <mask id="intro-cut">
-                    <rect width="240" height="120" fill="#fff" />
-                    <rect x="34" y="45" width="172" height="30" fill="#000" />
-                </mask>
-            </defs>
-            <g class="globe" mask="url(#intro-cut)">
-                <ellipse class="ring r1" cx="120" cy="60" rx="112" ry="54" pathLength="1" />
-                <ellipse class="ring r2" cx="120" cy="60" rx="76" ry="54" pathLength="1" />
-                <ellipse class="ring r3" cx="120" cy="60" rx="34" ry="54" pathLength="1" />
-                <line class="bar b1" x1="26" y1="33" x2="214" y2="33" pathLength="1" />
-                <line class="bar b2" x1="26" y1="87" x2="214" y2="87" pathLength="1" />
-            </g>
-            <text x="120" y="70" text-anchor="middle">LUMON</text>
-        </svg>
+        <div class="rig" id="rig">
+            <img class="rig-img" src="img/lumon-terminal-frame.png" alt="" draggable="false">
+            <div class="rig-screen" id="rig-screen">
+                <svg class="intro-logo" viewBox="0 0 240 120" role="img" aria-label="Lumon">
+                <defs>
+                    <mask id="intro-cut">
+                        <rect width="240" height="120" fill="#fff" />
+                        <rect x="34" y="45" width="172" height="30" fill="#000" />
+                    </mask>
+                </defs>
+                <g class="globe" mask="url(#intro-cut)">
+                    <ellipse class="ring r1" cx="120" cy="60" rx="112" ry="54" pathLength="1" />
+                    <ellipse class="ring r2" cx="120" cy="60" rx="76" ry="54" pathLength="1" />
+                    <ellipse class="ring r3" cx="120" cy="60" rx="34" ry="54" pathLength="1" />
+                    <line class="bar b1" x1="26" y1="33" x2="214" y2="33" pathLength="1" />
+                    <line class="bar b2" x1="26" y1="87" x2="214" y2="87" pathLength="1" />
+                </g>
+                <text x="120" y="70" text-anchor="middle">LUMON</text>
+            </svg>
+            </div>
+        </div>
     </div>
 
     <!-- File selection: the folder you open before every refinement session -->

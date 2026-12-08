@@ -745,14 +745,38 @@
     // The folder waits behind the intro, so the grid is never seen before the file is opened
     showFolder();
 
+    // The logo draws itself on the terminal, then we go inside the screen
     let booted = false;
+    let entering = false;
     function finishIntro() {
         if (booted) return;
         booted = true;
+        document.body.classList.remove('booting');
         intro.classList.add('done');
-        setTimeout(() => intro.remove(), 400);
+        setTimeout(() => intro.remove(), 550);
         folderBtn.focus({ preventScroll: true });
     }
-    intro.addEventListener('click', finishIntro);
-    setTimeout(finishIntro, 4800);
+
+    function enterSystem() {
+        if (entering || booted) return;
+        entering = true;
+        const rig = document.getElementById('rig');
+        const screen = document.getElementById('rig-screen');
+        const r = rig.getBoundingClientRect();
+        const sc = screen.getBoundingClientRect();
+        // Scale until the screen covers the viewport, rounded corners included
+        const k = Math.max(innerWidth / sc.width, innerHeight / sc.height) * 1.25;
+        const cx = sc.left + sc.width / 2 - r.left;
+        const cy = sc.top + sc.height / 2 - r.top;
+        const tx = innerWidth / 2 - r.left - cx * k;
+        const ty = innerHeight / 2 - r.top - cy * k;
+        rig.classList.add('entering');
+        rig.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+        setTimeout(() => document.body.classList.remove('booting'), 900);
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(finishIntro, reduce ? 0 : 1500);
+    }
+
+    intro.addEventListener('click', () => (entering ? finishIntro() : enterSystem()));
+    setTimeout(enterSystem, 3300);
 })();

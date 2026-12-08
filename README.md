@@ -28,6 +28,14 @@ Down the hall, the security office console holds everyone's personnel file. Auth
 
 <img src="img/lumon-personnel.gif" alt="The security office console: authorizing a Music Dance Experience, opening and decrypting personnel files, and the JUMP TO search" width="720">
 
+Earn a Music Dance Experience (or type `mde`), pick a genre, and the numbers dance to the beat while you refine:
+
+<img src="img/lumon-mde.gif" alt="A Music Dance Experience: choosing Combative Electronic, then the number grid waving to the beat" width="720">
+
+And for those who know what they're doing: the **Overtime Contingency**. Enter manage mode, confirm the list, and open the circuit before the timer runs out:
+
+<img src="img/lumon-overtime.gif" alt="The Overtime Contingency: manage mode, the confirm list with Helly, Mark and Irving, the 20-second circuit countdown, and the contingency activating" width="720">
+
 
 
 
@@ -56,7 +64,7 @@ The **Lumon Interface** is a playable Macrodata Refinement terminal, modeled on 
 
 ## **How to Refine**
 
-1. The Lumon globe draws itself in, then a **file folder** appears (Dranesville, Siena, Bellingham…). Click it to open the file. A short guide appears the first time.
+1. A Lumon terminal sits on a white desk while the globe draws itself on its screen. Then you're pulled **inside the screen**, and a **file folder** appears (Dranesville, Siena, Bellingham…). Click it to open the file. A short guide appears the first time.
 2. Some numbers are **scary**. They gather in small clusters and move differently from the others. Each cluster carries one of Kier's **Four Tempers**:
    - **WO** (Woe): sinks slowly
    - **FC** (Frolic): hops and bounces
