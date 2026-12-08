@@ -95,7 +95,13 @@ body::after {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: #fff;
+    /* The green felt partition behind every MDR desk */
+    background-color: #0A2219;
+    background-image:
+        radial-gradient(ellipse at 50% 38%, rgba(40, 92, 66, 0.55) 0%, rgba(10, 34, 25, 0) 62%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -105,7 +111,7 @@ body::after {
 
 .intro.done { opacity: 0; pointer-events: none; }
 
-/* No CRT scanlines on the white desk scene; they return once we are inside the screen */
+/* No CRT scanlines on the desk scene; they return once we are inside the screen */
 body.booting::after { display: none; }
 
 /* The terminal on the desk; its screen is where the site lives */
@@ -122,15 +128,30 @@ body.booting::after { display: none; }
 .rig-img {
     position: absolute;
     inset: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
     user-select: none;
     -webkit-user-drag: none;
+}
+
+/* The desk scene. Everything is positioned in the terminal's own units, so it all zooms together. */
+.desk {
+    position: absolute;
+    z-index: 0;
+    left: -400%;
+    right: -400%;
+    top: 64%;
+    height: 400%;
+    background: linear-gradient(to bottom, #DDE3E2 0%, #F1F4F3 3%, #E9EDEC 40%, #DCE2E1 100%);
+    box-shadow: 0 -2px 0 rgba(0, 0, 0, 0.25), 0 -18px 30px rgba(0, 0, 0, 0.25);
 }
 
 /* Screen area of the terminal image (169,47 to 426,249 of 676x420) */
 .rig-screen {
     position: absolute;
+    z-index: 2;
     left: 25%;
     top: 11.19%;
     width: 38.02%;

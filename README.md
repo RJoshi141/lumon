@@ -32,6 +32,10 @@ Earn a Music Dance Experience (or type `mde`), pick a genre, and the numbers dan
 
 <img src="img/lumon-mde.gif" alt="A Music Dance Experience: choosing Combative Electronic, then the number grid waving to the beat" width="720">
 
+Refine enough files and you'll reach the highest honor a refiner can receive: the **Waffle Party**, held in the Perpetuity Wing:
+
+<img src="img/lumon-waffle-party.gif" alt="Incentive awarded: a Waffle Party, then the Waffle Party screen and the next file" width="720">
+
 And for those who know what they're doing: the **Overtime Contingency**. Enter manage mode, confirm the list, and open the circuit before the timer runs out:
 
 <img src="img/lumon-overtime.gif" alt="The Overtime Contingency: manage mode, the confirm list with Helly, Mark and Irving, the 20-second circuit countdown, and the contingency activating" width="720">
